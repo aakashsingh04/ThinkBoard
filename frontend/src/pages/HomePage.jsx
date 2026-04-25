@@ -15,16 +15,19 @@ const HomePage = () => {
     const fetchNotes = async () => {
       try {
         const res = await api.get("/notes");
-        console.log(res.data);
-        setNotes(res.data);
+        const fetchedNotes = Array.isArray(res.data)
+          ? res.data
+          : Array.isArray(res.data?.notes)
+            ? res.data.notes
+            : [];
+        setNotes(fetchedNotes);
         setIsRateLimited(false);
       } catch (error) {
-        console.log("Error fetching notes");
-        console.log(error.response);
+        console.error("Error fetching notes", error);
         if(error.response?.status === 429){
           setIsRateLimited(true);
         } else{
-          toast.error("Limit Reached. Try again later!");
+          toast.error("Failed to load notes.");
         }
       } finally {
         setLoading(false);
@@ -49,9 +52,6 @@ const HomePage = () => {
           <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
             {notes.map(note => (
               <NoteCard key={note._id} note={note} setNotes={setNotes} />
-              // <div>
-              //   {note.title} | {note.content}
-              // </div>
             ))}
           </div>
         )}

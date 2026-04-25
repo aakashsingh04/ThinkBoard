@@ -48,7 +48,7 @@ const CreateNote = () => {
 
           <div className='card bg-base-100'>
             <div className='card-body'>
-              <h2 className='card-title text-2xl mb-4'>create New Note</h2>
+              <h2 className='card-title text-2xl mb-4'>Create New Note</h2>
               <form onSubmit={handleSubmit}>
                 <div className='form-control mb-4'>
                   <label className='label'>
@@ -61,15 +61,18 @@ const CreateNote = () => {
                   <label className='label'>
                     <span className='label-text'>Content</span>
                   </label>
-                  <input placeholder='Write your note description.' value={content} onChange={(e) =>setContent(e.target.value)} />
+                  <textarea
+                    className='textarea textarea-bordered h-32'
+                    placeholder='Write your note description.'
+                    value={content}
+                    onChange={(e) =>setContent(e.target.value)}
+                  />
                 </div>
 
                 <div className='card-actions justify-end'>
                   <button type='submit' className='btn btn-primary' disabled={loading}>{loading ? "Creating..." : "Create Note"}
                   </button>
                 </div>
-
-                 
               </form>
             </div>
           </div>

@@ -1,5 +1,4 @@
 import { ZapIcon } from 'lucide-react'
-import React from 'react'
 
 const RateLimitUI = () => {
   return (

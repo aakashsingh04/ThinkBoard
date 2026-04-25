@@ -9,5 +9,3 @@ const ratelimit = new Ratelimit({
 }) 
 
 export default ratelimit;
-
-//npm i @upstash/ratelimit@2.0.5 @upstash/redis@1.34.9
